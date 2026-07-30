@@ -1,13 +1,36 @@
-# D2T
-Domain-based Transformer for Viral Taxonomy Classification. 
+<div align="center">
+
+# D2T (Domain-to-Taxonomy)
+
+[![Paper](https://img.shields.io/badge/Paper-Bioinformatics%20%7C%20ISMB%2726-2F6F9F?logo=readthedocs&logoColor=white)](https://doi.org/10.1093/bioinformatics/btag291)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/mgtools/D2T)
+[![Data](https://img.shields.io/badge/Data-Google_Drive-4285F4?logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1iWVh7Mpr0fwzrpia5q5-KkF89p33ArKC?usp=sharing)
+
+</div>
+
+
+This repository contains the official implementation of D2T, as described in the paper:
+
+[A Novel Transformer Model of Protein Domains for Viral Taxonomy Classification](https://doi.org/10.1093/bioinformatics/btag291) (*Bioinformatics, ISMB 2026*)
 
 ---
+## Overview
 
+D2T (Domain-to-Taxonomy) is a transformer-based model for viral taxonomy classification.
+
+D2T represents each virus as a sequence of protein domain tokens generated using
+[DCTdomain](https://doi.org/10.1101/gr.279127.124), and uses a transformer model to predict viral taxonomy
+from realm to genus.
+  
+---
 ## Installation
 
-```
+Clone this repository and create the Conda environment:
+
+```bash
 git clone https://github.com/mgtools/D2T.git
 cd D2T
+
 conda env create -f D2T.yaml
 conda activate D2T
 ```
@@ -17,7 +40,7 @@ conda activate D2T
 ## Data and Model Availability
 Due to file size limitations, the processed datasets are hosted on Google Drive.
 
-**[Download Domain Embeddings](https://drive.google.com/drive/folders/1iWVh7Mpr0fwzrpia5q5-KkF89p33ArKC?usp=sharing)**
+[Download Domain Embeddings](https://drive.google.com/drive/folders/1iWVh7Mpr0fwzrpia5q5-KkF89p33ArKC?usp=sharing)
 
 This dataset contains pre-computed protein domain embeddings generated using DCTdomain.
 
@@ -76,3 +99,30 @@ python src/main.py \
 ### 3. K+D2T
 The results/Kraken2/ directory contains Kraken2 classification results. To compare Kraken2 and D2T, or to run the hybrid K+D2T method, please use the provided notebook:
 **src/Kraken2+D2T.ipynb**
+
+
+---
+
+## Citation
+
+If you find D2T useful, please cite:
+
+```bibtex
+@article{shin2026novel,
+  title={A novel transformer model of protein domains for viral taxonomy classification},
+  author={Shin, Jihye and Xiao, Qingyang and Ye, Yuzhen},
+  journal={Bioinformatics},
+  volume={42},
+  number={Supplement\_1},
+  pages={btag291},
+  year={2026},
+  publisher={Oxford University Press}
+}
+```
+
+---
+
+## Contact
+
+For questions, bug reports, or feature requests, please open a
+[GitHub issue](https://github.com/mgtools/D2T/issues).
